@@ -223,8 +223,13 @@ function checkCommand() {
         document.getElementById("resultName").textContent =
         "ДОСТУП ВІДКРИТО";
 
-        document.getElementById("resultImage").src =
-        picture + ".jpg";
+        const img = document.getElementById("resultImage");
+
+img.onerror = function() {
+    alert("Картинку " + picture + ".jpg не найдено!");
+};
+
+img.src = picture + ".jpg";
 
     } else {
 
