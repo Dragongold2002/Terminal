@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SECRET TERMINAL</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #020b1c;
+    color: #00ff9d;
+    font-family: Consolas, monospace;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.terminal {
+    width: 90%;
+    max-width: 650px;
+    padding: 25px;
+    border: 1px solid #087c9c;
+    background: #06152c;
+    box-shadow: 0 0 25px #003c65;
+}
+
+h2 {
+    color: #00d9ff;
+    font-size: 19px;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.input-line {
+    display: flex;
+    align-items: center;
+    border-bottom: 2px solid #00aaff;
+    padding: 10px 0;
+}
+
+.prompt {
+    color: #00ff9d;
+    font-size: 20px;
+    margin-right: 10px;
+}
+
+input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #00ff9d;
+    font-family: inherit;
+    font-size: 20px;
+    width: 100%;
+    caret-color: #00ff9d;
+}
+
+input::placeholder {
+    color: #42657d;
+}
+
+#execute {
+    background: #00ff9d;
+    color: #020b1c;
+    border: none;
+    font-size: 25px;
+    font-weight: bold;
+    padding: 5px 15px;
+    cursor: pointer;
+    margin-left: 10px;
+    border-radius: 5px;
+}
+
+#execute:hover {
+    background: #00d9ff;
+    box-shadow: 0 0 15px #00ff9d;
+}
+
+#message {
+    margin-top: 20px;
+    min-height: 25px;
+    color: #ff5252;
+    text-align: center;
+}
+
+.result {
+    display: none;
+    width: 90%;
+    max-width: 700px;
+    text-align: center;
+    padding: 20px;
+    background: #06152c;
+    border: 1px solid #087c9c;
+    box-shadow: 0 0 25px #003c65;
+}
+
+.result img {
+    max-width: 100%;
+    max-height: 65vh;
+    object-fit: contain;
+    margin-top: 20px;
+}
+
+.back {
+    display: block;
+    color: #00d9ff;
+    font-size: 22px;
+    text-decoration: none;
+    text-align: left;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+
+.back:hover {
+    color: white;
+}
+
+#resultName {
+    color: #00ff9d;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ТЕРМІНАЛ -->
+
+<div class="terminal" id="terminal">
+
+<h2>ВВЕДІТЬ КОМАНДУ-КЛЮЧ, ЩОБ ПРОЙТИ ДАЛІ</h2>
+
+<div class="input-line">
+
+<span class="prompt">></span>
+
+<input
+id="command"
+type="text"
+placeholder="Enter command..."
+autocomplete="off"
+>
+
+<button id="execute" onclick="checkCommand()">➜</button>
+
+</div>
+
+<div id="message"></div>
+
+</div>
+
+
+<!-- ЕКРАН РЕЗУЛЬТАТУ -->
+
+<div class="result" id="result">
+
+<a class="back" onclick="goBack()">← НАЗАД ДО ТЕРМІНАЛА</a>
+
+<h2 id="resultName">ДОСТУП ВІДКРИТО</h2>
+
+<img id="resultImage" src="" alt="Зображення квесту">
+
+</div>
+
+
+<script>
+
+// СЕКРЕТНІ КОМАНДИ
+
+const commands = {
+    "pig": "1p",
+    "six": "2p",
+    "green": "3p",
+    "minecraft": "4p",
+    "red": "5p",
+    "cow": "6p",
+    "edison": "7p",
+    "present": "8p"
+};
+
+const input = document.getElementById("command");
+const message = document.getElementById("message");
+
+
+// ВИКОНАННЯ КОМАНДИ
+
+function checkCommand() {
+
+    let word = input.value.trim().toLowerCase();
+
+    message.textContent = "";
+
+    if (word === "") {
+        message.textContent = "Введіть команду";
+        return;
+    }
+
+    // ПЕРЕВІРКА АНГЛІЙСЬКОЇ МОВИ
+
+    if (!/^[a-z]+$/.test(word)) {
+        message.textContent =
+        "Переключите язык на английский";
+        return;
+    }
+
+    // ПЕРЕВІРКА КЛЮЧОВОГО СЛОВА
+
+    if (commands[word]) {
+
+        let picture = commands[word];
+
+        document.getElementById("terminal").style.display = "none";
+
+        document.getElementById("result").style.display = "block";
+
+        document.getElementById("resultName").textContent =
+        "ДОСТУП ВІДКРИТО";
+
+        document.getElementById("resultImage").src =
+        picture + ".jpg";
+
+    } else {
+
+        message.textContent = "Команда не виявлена";
+
+    }
+
+}
+
+
+// ENTER ДЛЯ ВИКОНАННЯ КОМАНДИ
+
+input.addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+        checkCommand();
+    }
+
+});
+
+
+// ПОВЕРНЕННЯ ДО ТЕРМІНАЛА
+
+function goBack() {
+
+    document.getElementById("result").style.display = "none";
+
+    document.getElementById("terminal").style.display = "block";
+
+    input.value = "";
+
+    message.textContent = "";
+
+    input.focus();
+
+}
+
+</script>
+
+</body>
+</html>
